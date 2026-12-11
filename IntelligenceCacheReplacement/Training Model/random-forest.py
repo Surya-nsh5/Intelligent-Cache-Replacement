@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
@@ -5,8 +6,14 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.preprocessing import LabelEncoder
 import joblib
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATASET_PATH = BASE_DIR / "cache_dataset.csv"
+MODELS_DIR = BASE_DIR / "Models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_PATH = MODELS_DIR / "random_forest_cache.pkl"
+
 # --- Load dataset ---
-data = pd.read_csv("cache_dataset.csv")
+data = pd.read_csv(DATASET_PATH)
 print("Dataset shape:", data.shape)
 print("\nFirst few rows:\n", data.head())
 
@@ -51,9 +58,9 @@ print("\nClassification Report:\n", classification_report(y_test, y_pred, zero_d
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 
 # --- Save model ---
-joblib.dump(rf_model, "Models/random_forest_cache.pkl")
-print("\nModel saved as: Models/random_forest_cache.pkl")
+joblib.dump(rf_model, MODEL_PATH)
+print(f"\nModel saved as: {MODEL_PATH}")
 
 # --- Reload and test on few samples ---
-loaded_model = joblib.load("Models/random_forest_cache.pkl")
+loaded_model = joblib.load(MODEL_PATH)
 print("\nSample predictions:", loaded_model.predict(X_test[:5]))

@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import train_test_split
@@ -5,8 +6,14 @@ from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 import joblib
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATASET_PATH = BASE_DIR / 'cache_dataset.csv'
+MODELS_DIR = BASE_DIR / 'Models'
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_PATH = MODELS_DIR / 'decision_tree_cache.pkl'
+
 # --- Load dataset ---
-df = pd.read_csv('cache_dataset.csv')
+df = pd.read_csv(DATASET_PATH)
 
 print("Dataset shape:", df.shape)
 print("\nFirst few rows:")
@@ -45,8 +52,8 @@ print(f"F1-Score:  {f1_score(y_test, y_pred, zero_division=0):.4f}")
 print(f"\nConfusion Matrix:\n{confusion_matrix(y_test, y_pred)}")
 
 # --- Save the trained Decision Tree model ---
-joblib.dump(dt_model, "Models/decision_tree_cache.pkl")
-print("\nModel saved as: Models/decision_tree_cache.pkl")
+joblib.dump(dt_model, MODEL_PATH)
+print(f"\nModel saved as: {MODEL_PATH}")
 
 # # --- Reload and test prediction for verification ---
 # loaded_model = joblib.load("Models/decision_tree_cache.pkl")
